@@ -1,5 +1,9 @@
 User-agent: *
 Allow: /
 Disallow: /patient-tools/
+Disallow: /designs/
+Disallow: /peptides/
+Disallow: /server/
+Disallow: /__pycache__/
 
 Sitemap: https://www.luxurymedicalgroup.com/sitemap.xml
