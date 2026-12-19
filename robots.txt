@@ -1,3 +1,5 @@
-# Preview build: keep crawlers out. Run build.py --production for the live site.
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /patient-tools/
+
+Sitemap: https://www.luxurymedicalgroup.com/sitemap.xml
