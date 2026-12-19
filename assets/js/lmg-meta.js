@@ -1,9 +1,7 @@
 /*
  * Luxury Medical Group: Google tag (GA4) + Meta Pixel browser events, with Conversions API (CAPI) handoff.
  *
- * - Meta Pixel runs ONLY on the Meta ad landing page (/meta-wellness) and on the booking page
- *   when the visitor came from it (source=meta-marketing, utm_source=meta, fbclid, or the
- *   landing page earlier in the same tab). Every other page loads only GA4.
+ * - Meta Pixel runs on every page (website, /meta-wellness landing page, booking.html).
  * - Loads the real Pixel only on luxurymedicalgroup.com. Everywhere else (preview, local)
  *   events are logged to the console and to window.__lmgMetaLog so they can be tested
  *   without sending anything to Meta.
@@ -27,18 +25,7 @@
   var LIVE = /(^|\.)luxurymedicalgroup\.com$/.test(host);
   var log = (window.__lmgMetaLog = window.__lmgMetaLog || []);
 
-  /* Where the Meta Pixel is allowed: the Meta landing page and the booking flow it leads to. */
-  var page = location.pathname.toLowerCase();
-  var qs = new URLSearchParams(location.search);
-  var IS_LANDING = /^\/meta-wellness(\.html|\/)?$/.test(page);
-  var IS_BOOKING = /^\/booking(\.html)?$/.test(page);
-  var fromMeta = qs.get('source') === 'meta-marketing' || qs.get('utm_source') === 'meta' || qs.has('fbclid');
-  try {
-    if (IS_LANDING) sessionStorage.setItem('lmg_meta_visit', '1');
-    if (sessionStorage.getItem('lmg_meta_visit') === '1') fromMeta = true;
-  } catch (e) {}
-  var META_PAGE = IS_LANDING || (IS_BOOKING && fromMeta);
-  var META = LIVE && META_PAGE;
+  var META = LIVE;
 
   /* Google tag (gtag.js), GA4 property G-SNLV2G5QJD. Live domain only, like the Pixel. */
   var GA_ID = 'G-SNLV2G5QJD';
@@ -69,7 +56,6 @@
 
   function track(name, params, eventId) {
     var opts = eventId ? { eventID: eventId } : undefined;
-    if (!META_PAGE) return;
     log.push({ event: name, params: params || {}, eventID: eventId || null, live: LIVE });
     if (META && window.fbq) {
       opts ? window.fbq('track', name, params || {}, opts) : window.fbq('track', name, params || {});
@@ -94,7 +80,6 @@
      HTTPS to our own endpoint, which normalizes and SHA-256 hashes it before it goes to Meta. */
   function serverEvent(name, user) {
     var id = newId(name);
-    if (!META_PAGE) return id;
     track(name, {}, id);
     var body = {
       event_name: name,
@@ -135,13 +120,13 @@
     /* Schedule: the server copy is sent by the booking API (submit-booking) after Boulevard
        confirms, using this same id. Call before submitting, pass the returned id as metaEventId
        along with LMGMeta.cookies(), then call LMGMeta.scheduleConfirmed(id) when it succeeds. */
-    /* Returns undefined off Meta pages, so the booking API sends no server Schedule for them. */
+    /* Returns undefined off the live domain, so preview bookings send no server Schedule. */
     scheduleId: function () { return META ? newId('Schedule') : undefined; },
     scheduleConfirmed: function (id) { track('Schedule', {}, id); },
     cookies: function () { return { fbp: cookie('_fbp'), fbc: fbc(), eventSourceUrl: location.href.split('#')[0] }; }
   };
 
-  /* PageView: Meta pages only (track() ignores other pages) */
+  /* PageView: every page */
   track('PageView');
 
   /* ViewContent: homepage, service pages, dosing calculator */
