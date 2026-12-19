@@ -5,6 +5,9 @@
 
   <title>Luxury Medical Group Booking</title>
 
+  <!-- GA4 everywhere; Meta Pixel only for visitors from the Meta landing page (see lmg-meta.js) -->
+  <script src="/assets/js/lmg-meta.js" defer></script>
+
   <meta
     name="viewport"
     content="width=device-width, initial-scale=1"
@@ -522,6 +525,8 @@ const utmCampaign =
 
           bookingSession.bookableTimeId = time.id;
 
+          window.LMGMeta && LMGMeta.initiateCheckout();
+
           clearBookingResult();
         });
 
@@ -631,6 +636,19 @@ const utmCampaign =
 
       const formData = new FormData(patientForm);
 
+      // Meta: Lead on form submit (browser + server copy share an event_id), and an
+      // event_id for Schedule that the booking API reuses server side. Contact details only.
+      const metaEventId = window.LMGMeta ? LMGMeta.scheduleId() : undefined;
+      const metaCookies = window.LMGMeta ? LMGMeta.cookies() : {};
+      if (window.LMGMeta) {
+        LMGMeta.lead({
+          email: String(formData.get("email") || "").trim(),
+          phone: String(formData.get("phoneNumber") || "").trim(),
+          firstName: String(formData.get("firstName") || "").trim(),
+          lastName: String(formData.get("lastName") || "").trim()
+        });
+      }
+
       const payload = {
   cartId: bookingSession.cartId,
   cartToken: bookingSession.cartToken,
@@ -647,7 +665,11 @@ const utmCampaign =
   referralSource,
   utmSource,
   utmMedium,
-  utmCampaign
+  utmCampaign,
+  metaEventId,
+  fbp: metaCookies.fbp,
+  fbc: metaCookies.fbc,
+  eventSourceUrl: metaCookies.eventSourceUrl
 };
 
       submitButton.disabled = true;
@@ -681,6 +703,8 @@ const utmCampaign =
 
           throw new Error(boulevardMessage);
         }
+
+      window.LMGMeta && LMGMeta.scheduleConfirmed(metaEventId);
 
       patientForm.reset();
 dateSelect.disabled = true;

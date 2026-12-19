@@ -2,17 +2,19 @@
 
 Pixel ID: 1733428704971975. Everything below is OFF until the new site is live on luxurymedicalgroup.com.
 
-## 1. Website (this repo)
-- `assets/js/lmg-meta.js` loads on every page and only sends to Meta on luxurymedicalgroup.com.
-  Elsewhere it logs to the browser console and `window.__lmgMetaLog`.
-- PageView: every page. ViewContent: home, service pages, memberships, first responders, dosing calculator.
-- AddToCart: clicks on consultation buttons and on the dosing calculator.
-- Lead: the consultation form (`form[data-meta-lead]`). When the form is connected for real, after a
-  successful submit run: `form.dispatchEvent(new CustomEvent('lmg:form-success', {bubbles: true}))`.
-  The browser posts the server copy to `https://luxury-booking-api.vercel.app/api/meta-capi`.
+## 1. Website (LuxuryMedicalGroup repo, branch V3)
+- `assets/js/lmg-meta.js` loads GA4 on every page, but the Meta Pixel runs ONLY on the Meta ad
+  landing page (/meta-wellness) and on /booking.html for visitors who came from it
+  (source=meta-marketing, utm_source=meta, fbclid, or the landing page earlier in the same tab).
+  It only sends to Meta on luxurymedicalgroup.com; elsewhere it logs to `window.__lmgMetaLog`.
+- Landing page: PageView, ViewContent, AddToCart (Book button click).
+- booking.html: PageView, InitiateCheckout (time picked), Lead (patient form submitted),
+  Schedule (booking confirmed). Lead and Schedule also go server side with the same event_id.
+- Lead server copy: browser posts to `https://luxury-booking-api.vercel.app/api/meta-capi`.
+- Schedule server copy: sent by `api/submit-booking.js` after Boulevard confirms.
 
 ## 2. Booking API (Vercel project luxury-booking-api)
-Files are in `booking-api/` here, and as a full project zip in the project files.
+Repo: luxurymedicalgroup/luxury-booking-api (copies in server/meta-capi/booking-api of the site repo).
 - `lib/meta-capi.js`: shared helper. Hashes email, phone and names with SHA-256, adds IP and user agent.
 - `api/meta-capi.js`: relay for the website Lead event (only accepts requests from luxurymedicalgroup.com).
 - `api/submit-booking.js`: after Boulevard checkout succeeds, sends Schedule to Meta server side.
@@ -23,25 +25,8 @@ Vercel > Settings > Environment Variables:
 - `META_CAPI_ENABLED`: set to `true` on launch day. Until then nothing is sent.
 - Optional: `META_TEST_EVENT_CODE` while testing in Events Manager > Test events (remove after).
 
-## 3. booking.html (when it moves to the new site)
-Load the script in `<head>`: `<script src="/assets/js/lmg-meta.js" defer></script>`
-
-In the time-slot click handler, after `bookingSession.bookableTimeId = time.id;` add:
-```js
-window.LMGMeta && LMGMeta.initiateCheckout();
-```
-Before building `payload` in the submit handler add:
-```js
-const metaEventId = window.LMGMeta ? LMGMeta.scheduleId() : undefined;
-const metaCookies = window.LMGMeta ? LMGMeta.cookies() : {};
-```
-and add to `payload`: `metaEventId, fbp: metaCookies.fbp, fbc: metaCookies.fbc, eventSourceUrl: metaCookies.eventSourceUrl,`
-
-After the success check (right after the `throw new Error(boulevardMessage)` block) add:
-```js
-window.LMGMeta && LMGMeta.scheduleConfirmed(metaEventId);
-```
-Browser and server Schedule share the same event_id, so Meta counts each booking once.
+## 3. booking.html
+Already wired (lmg-meta.js in <head>, Lead on submit, Schedule on success).
 
 ## 4. Check before launch
 In Events Manager > Test events, confirm PageView, ViewContent, AddToCart, Lead, InitiateCheckout and

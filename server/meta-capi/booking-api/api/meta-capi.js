@@ -22,7 +22,12 @@ export default async function handler(req, res) {
   if (!ALLOWED_ORIGIN.test(origin)) return res.status(403).json({ error: "Origin not allowed" });
   if (!metaEnabled()) return res.status(202).json({ ok: true, sent: false, reason: "disabled" });
 
-  const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
+  let body;
+  try {
+    body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
+  } catch {
+    return res.status(400).json({ error: "Invalid JSON" });
+  }
   const { event_name, event_id, event_source_url, user = {}, fbp, fbc } = body;
   if (!ALLOWED_EVENTS.has(event_name) || typeof event_id !== "string" || event_id.length > 100) {
     return res.status(400).json({ error: "Invalid event" });

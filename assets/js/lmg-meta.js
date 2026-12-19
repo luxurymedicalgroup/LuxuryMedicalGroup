@@ -1,6 +1,9 @@
 /*
  * Luxury Medical Group: Google tag (GA4) + Meta Pixel browser events, with Conversions API (CAPI) handoff.
  *
+ * - Meta Pixel runs ONLY on the Meta ad landing page (/meta-wellness) and on the booking page
+ *   when the visitor came from it (source=meta-marketing, utm_source=meta, fbclid, or the
+ *   landing page earlier in the same tab). Every other page loads only GA4.
  * - Loads the real Pixel only on luxurymedicalgroup.com. Everywhere else (preview, local)
  *   events are logged to the console and to window.__lmgMetaLog so they can be tested
  *   without sending anything to Meta.
@@ -24,6 +27,19 @@
   var LIVE = /(^|\.)luxurymedicalgroup\.com$/.test(host);
   var log = (window.__lmgMetaLog = window.__lmgMetaLog || []);
 
+  /* Where the Meta Pixel is allowed: the Meta landing page and the booking flow it leads to. */
+  var page = location.pathname.toLowerCase();
+  var qs = new URLSearchParams(location.search);
+  var IS_LANDING = /^\/meta-wellness(\.html|\/)?$/.test(page);
+  var IS_BOOKING = /^\/booking(\.html)?$/.test(page);
+  var fromMeta = qs.get('source') === 'meta-marketing' || qs.get('utm_source') === 'meta' || qs.has('fbclid');
+  try {
+    if (IS_LANDING) sessionStorage.setItem('lmg_meta_visit', '1');
+    if (sessionStorage.getItem('lmg_meta_visit') === '1') fromMeta = true;
+  } catch (e) {}
+  var META_PAGE = IS_LANDING || (IS_BOOKING && fromMeta);
+  var META = LIVE && META_PAGE;
+
   /* Google tag (gtag.js), GA4 property G-SNLV2G5QJD. Live domain only, like the Pixel. */
   var GA_ID = 'G-SNLV2G5QJD';
   window.dataLayer = window.dataLayer || [];
@@ -36,7 +52,7 @@
     window.gtag('config', GA_ID);
   }
 
-  if (LIVE) {
+  if (META) {
     /* Meta Pixel base code */
     !function (f, b, e, v, n, t, s) {
       if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
@@ -53,8 +69,9 @@
 
   function track(name, params, eventId) {
     var opts = eventId ? { eventID: eventId } : undefined;
+    if (!META_PAGE) return;
     log.push({ event: name, params: params || {}, eventID: eventId || null, live: LIVE });
-    if (LIVE && window.fbq) {
+    if (META && window.fbq) {
       opts ? window.fbq('track', name, params || {}, opts) : window.fbq('track', name, params || {});
     } else if (window.console) {
       console.info('[LMG Meta preview, not sent]', name, params || {}, eventId || '');
@@ -77,6 +94,7 @@
      HTTPS to our own endpoint, which normalizes and SHA-256 hashes it before it goes to Meta. */
   function serverEvent(name, user) {
     var id = newId(name);
+    if (!META_PAGE) return id;
     track(name, {}, id);
     var body = {
       event_name: name,
@@ -92,7 +110,7 @@
       fbc: fbc()
     };
     log.push({ capi: body, live: LIVE });
-    if (!LIVE) return id;
+    if (!META) return id;
     try {
       fetch(CAPI_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: true, mode: 'cors' }).catch(function () {});
     } catch (e) {}
@@ -110,23 +128,25 @@
 
   window.LMGMeta = {
     live: LIVE,
+    meta: META,
     track: function (name, params) { track(name, params); },
     lead: function (user) { if (LIVE) window.gtag('event', 'generate_lead'); return serverEvent('Lead', user); },
     initiateCheckout: function () { track('InitiateCheckout'); },
     /* Schedule: the server copy is sent by the booking API (submit-booking) after Boulevard
        confirms, using this same id. Call before submitting, pass the returned id as metaEventId
        along with LMGMeta.cookies(), then call LMGMeta.scheduleConfirmed(id) when it succeeds. */
-    scheduleId: function () { return newId('Schedule'); },
+    /* Returns undefined off Meta pages, so the booking API sends no server Schedule for them. */
+    scheduleId: function () { return META ? newId('Schedule') : undefined; },
     scheduleConfirmed: function (id) { track('Schedule', {}, id); },
     cookies: function () { return { fbp: cookie('_fbp'), fbc: fbc(), eventSourceUrl: location.href.split('#')[0] }; }
   };
 
-  /* PageView: every page */
+  /* PageView: Meta pages only (track() ignores other pages) */
   track('PageView');
 
   /* ViewContent: homepage, service pages, dosing calculator */
   var path = location.pathname.replace(/index\.html$/, '');
-  var VIEW = /^\/(|medical-weight-loss\/|injury-recovery\/|performance\/|memberships-pricing\/|first-responders\/|patient-tools\/dosing-calculator\/|calculator\.html)$/;
+  var VIEW = /^\/(meta-wellness(\.html)?|medical-weight-loss\/|injury-recovery\/|performance\/|memberships-pricing\/|first-responders\/|patient-tools\/dosing-calculator\/|calculator\.html)$/;
   if (VIEW.test(path)) track('ViewContent');
 
   /* AddToCart: clicks on consultation buttons and on the dosing calculator */

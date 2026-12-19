@@ -245,9 +245,11 @@ const referralNames = {
      * STEP 4:
      * Tell Meta the appointment was booked (Schedule), server side.
      * Off until META_CAPI_ENABLED=true. Never blocks or fails the booking.
+     * Only sent when booking.html passed a metaEventId, which it does only for
+     * visitors who came from the Meta landing page.
      * Only contact details are sent, hashed. No appointment or health details.
      */
-    await sendMetaEvent(req, {
+    if (metaEventId) await sendMetaEvent(req, {
       eventName: "Schedule",
       eventId: metaEventId,
       eventSourceUrl: eventSourceUrl || "https://www.luxurymedicalgroup.com/booking.html",
