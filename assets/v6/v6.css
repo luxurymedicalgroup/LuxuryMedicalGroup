@@ -37,13 +37,14 @@ body.v6{background:#050506;color:var(--txt);font-family:var(--sans);font-weight:
 .v6-links .v6-more{display:none}
 .v6-links a,.v6-btn{white-space:nowrap}
 @media (max-width:1340px){.v6-links{gap:15px;font-size:13px}.v6-nav{gap:16px}}
+@media (min-width:1341px){.v6-nav{width:min(1290px,94vw)}}
 @media (max-width:1180px){.v6-brand{font-size:12px;letter-spacing:.1em}.v6-links{gap:12px}}
 .v6-act{display:flex;gap:8px;align-items:center}
 .v6-btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:11px 20px;font:500 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:.3s}
 .v6-gold{background:var(--grad);background-size:200% auto;color:#140F04!important;box-shadow:0 0 0 1px rgba(243,223,166,.3),0 10px 40px -10px rgba(201,164,92,.7)}
 .v6-gold:hover{background-position:100% center;transform:translateY(-1px)}
 .v6-menu{display:none;background:none;border:1px solid var(--line);color:var(--ivory);border-radius:999px;width:42px;height:42px;font-size:18px;cursor:pointer}
-@media (max-width:1060px){
+@media (max-width:1160px){
  .v6-links{display:none}.v6-menu{display:block}.v6-act .v6-btn{display:none}
  .v6-hd.open .v6-links{display:flex;position:fixed;top:72px;left:3vw;right:3vw;flex-direction:column;gap:0;background:rgba(10,10,12,.97);border:1px solid var(--line);border-radius:24px;padding:8px 24px;max-height:calc(100vh - 160px);overflow:auto}
  .v6-hd.open .v6-links a{display:block;padding:13px 0;border-bottom:1px solid var(--line);font-size:17px;color:var(--ivory)}
@@ -84,7 +85,7 @@ body.v6{background:#050506;color:var(--txt);font-family:var(--sans);font-weight:
 .v6 header.v6-hd img{height:34px!important}
 .v6.v4-inner span[style*="background: #D6B06A"],.v6.v4-inner span[style*="background: #C9A45C"]{color:#140F04!important}
 .v6.v4-inner span[style*="background: rgba(201,164,92"]{color:var(--gold-l)!important;border-radius:999px!important;border-color:var(--line-2)!important;font-family:var(--mono)!important;font-size:11px!important;font-weight:400!important;letter-spacing:.14em!important;line-height:1.5!important}
-@media (max-width:1060px){
+@media (max-width:1160px){
  .v6-nav{position:relative}
  .v6-hd.open .v6-links{position:absolute!important;top:calc(100% + 10px)!important;left:0!important;right:0!important;background:#0A0A0C!important;box-shadow:0 30px 80px rgba(0,0,0,.6);max-height:calc(100vh - 200px)}
  .v6 .v6-hd.open .v6-links a{color:var(--ivory)!important}
