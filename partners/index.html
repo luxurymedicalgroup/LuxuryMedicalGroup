@@ -84,6 +84,9 @@
 .op-btns{margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;gap:10px}
 .v6 .op-btns a{flex:1 1 104px;text-align:center;border:1px solid #C9A45C;border-radius:999px;padding:12px 10px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#F3DFA6;transition:background .25s}
 .v6 .op-btns a:hover,.v6 .op-btns a:focus-visible{background:rgba(201,164,92,.16)}
+.op-snd{position:absolute;left:14px;bottom:14px;height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(243,223,166,.6);background:rgba(5,5,6,.72);color:#F3DFA6;font-family:Jost,system-ui,sans-serif;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.op-snd[aria-pressed="true"]{background:#C9A45C;color:#140F04}
+.op-snd:focus-visible{outline:2px solid #F3DFA6;outline-offset:2px}
 @media (max-width:1100px){.op-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.op-sec{padding:56px 20px}.op-grid{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.op-media video{transition:none}}
@@ -95,7 +98,7 @@
 </div>
 <div class="op-grid">
 <article class="lux-card op-card">
-<div class="op-media" data-op-video><img src="../assets/partners/fit-responder.webp" alt="Ted Stern of Fit Responder in front of the Fit Responder Training shield" width="640" height="800" loading="lazy" decoding="async"><video src="../assets/partners/fit-responder-clip.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button class="op-play" type="button" aria-pressed="false" aria-label="Play Fit Responder video, no sound"></button></div>
+<div class="op-media" data-op-video><img src="../assets/partners/fit-responder.webp" alt="Ted Stern of Fit Responder in front of the Fit Responder Training shield" width="640" height="800" loading="lazy" decoding="async"><video src="../assets/partners/fit-responder-sound.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button class="op-play" type="button" aria-pressed="false" aria-label="Play Fit Responder video, no sound"></button><button class="op-snd" type="button" aria-pressed="false" aria-label="Play with sound: Fit Responder">Play with sound</button></div>
 <div class="op-body">
 <span class="op-cat">First responder fitness</span>
 <h3>Fit Responder</h3>
@@ -104,7 +107,7 @@
 <ul><li>11-year Ventura County Sheriff's Office veteran</li><li>Named a top first responder fitness coach by Police1 and EMS1</li><li>199K Instagram followers</li><li>360+ five-star client reviews</li></ul>
 <div class="op-btns"><a href="https://www.instagram.com/fitresponder/" target="_blank" rel="noopener" aria-label="Fit Responder on Instagram (opens in a new tab)">Instagram</a><a href="https://fitresponder.com/" target="_blank" rel="noopener" aria-label="Fit Responder website (opens in a new tab)">Website</a></div></div></article>
 <article class="lux-card op-card">
-<div class="op-media" data-op-video><img src="../assets/partners/karmel.webp" alt="Karmel Franklin, creator of Sunshine and Vanity" width="640" height="800" loading="lazy" decoding="async"><video src="../assets/partners/karmel-clip.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button class="op-play" type="button" aria-pressed="false" aria-label="Play Karmel Franklin video, no sound"></button></div>
+<div class="op-media" data-op-video><img src="../assets/partners/karmel.webp" alt="Karmel Franklin, creator of Sunshine and Vanity" width="640" height="800" loading="lazy" decoding="async"><video src="../assets/partners/karmel-sound.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button class="op-play" type="button" aria-pressed="false" aria-label="Play Karmel Franklin video, no sound"></button><button class="op-snd" type="button" aria-pressed="false" aria-label="Play with sound: Karmel Franklin">Play with sound</button></div>
 <div class="op-body">
 <span class="op-cat">Beauty and healthy aging</span>
 <h3>Karmel Franklin</h3>
@@ -131,16 +134,19 @@
 <div class="op-btns"><a href="https://www.vontespawellness.com" target="_blank" rel="noopener" aria-label="Vonte Spa website (opens in a new tab)">Website</a></div></div></article>
 </div>
 <script>
+(function(){var all=[];
 document.querySelectorAll('[data-op-video]').forEach(function(m){
- var v=m.querySelector('video'),b=m.querySelector('.op-play'),calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var v=m.querySelector('video'),b=m.querySelector('.op-play'),s=m.querySelector('.op-snd'),calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  function on(){m.classList.add('on');b.setAttribute('aria-pressed','true');var p=v.play();if(p&&p.catch)p.catch(function(){if(v.paused)off();});}
- function off(){v.pause();m.classList.remove('on');b.setAttribute('aria-pressed','false');}
- v.muted=true;
- m.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'&&!calm)on();});
- m.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')off();});
+ function sound(x){v.muted=!x;if(s){s.setAttribute('aria-pressed',x?'true':'false');s.textContent=x?'Sound on':'Play with sound';}}
+ function off(){v.pause();sound(false);m.classList.remove('on');b.setAttribute('aria-pressed','false');}
+ all.push({m:m,off:off});sound(false);
+ m.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'&&!calm&&v.paused)on();});
+ m.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'&&v.muted)off();});
  b.addEventListener('click',function(){m.classList.contains('on')?off():on();});
+ if(s)s.addEventListener('click',function(){if(!v.muted){sound(false);return;}all.forEach(function(o){if(o.m!==m)o.off();});v.currentTime=0;sound(true);on();});
  if('IntersectionObserver' in window)new IntersectionObserver(function(es){if(!es[0].isIntersecting)off();}).observe(m);
-});
+});})();
 </script>
 </section>
 
