@@ -571,6 +571,19 @@
   }
 }
   </style>
+  <!-- Google Analytics (GA4), live domain only -->
+  <script>
+    if (/(^|\.)luxurymedicalgroup\.com$/.test(location.hostname)) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', 'G-SNLV2G5QJD');
+      var gaScript = document.createElement('script');
+      gaScript.async = true;
+      gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-SNLV2G5QJD';
+      document.head.appendChild(gaScript);
+    }
+  </script>
 </head>
 
 <body>
