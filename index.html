@@ -230,6 +230,45 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;color:var(--mute);fo
 .bookform button{justify-content:center;width:100%}
 .bookform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 @media(max-width:600px){.bookform{grid-template-columns:1fr;padding:24px}}
+/* client stories carousel */
+.story{border:1px solid var(--line2);border-radius:30px;padding:48px;background:linear-gradient(165deg,#17130b,#0c0b0a 55%);margin-bottom:16px}
+.story blockquote{font-size:clamp(22px,2.3vw,32px);line-height:1.35;letter-spacing:-.01em}
+.story blockquote::before{content:"“";display:block;font-family:var(--serif);font-size:64px;line-height:.8;height:38px;color:var(--gold)}
+.story .who{margin:28px 0 24px}
+.story .who b{display:block;font-weight:400;font-size:18px}
+.story .who span{font-size:14px;color:var(--mute)}
+.story summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0 0;border-top:1px solid var(--line);color:var(--gold2);font-size:16px}
+.story summary::-webkit-details-marker{display:none}
+.story summary::after{content:"+";font-family:var(--mono);font-size:22px;line-height:1;transition:transform .3s}
+.story details[open] summary::after{transform:rotate(45deg)}
+.story .c,.story details[open] .o{display:none}.story details[open] .c{display:inline}
+.story .full{padding-top:22px;color:var(--mute);font-size:17px}
+.story .full p+p{margin-top:16px}
+.story .full .story-title{color:var(--text);font-size:20px}
+.story .less{margin-top:26px;background:none;border:0;border-bottom:1px solid var(--line2);color:var(--gold2);font:inherit;font-size:16px;padding:6px 0;cursor:pointer}
+.sctl{display:none;justify-content:center;align-items:center;gap:12px;margin-top:28px}
+.sbtn{width:46px;height:46px;border-radius:50%;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--text);font:400 17px var(--sans);cursor:pointer;display:grid;place-items:center;transition:background .3s}
+.sbtn:hover{background:rgba(201,164,92,.14)}
+.sbtn[data-pause]::before{content:"";width:10px;height:12px;border:solid var(--gold2);border-width:0 3px}
+.sbtn[data-pause].off::before{width:0;height:0;border-style:solid;border-width:7px 0 7px 11px;border-color:transparent transparent transparent var(--gold2);margin-left:3px}
+.sdots{display:flex}
+.sdots button{width:28px;height:44px;background:none;border:0;cursor:pointer;display:grid;place-items:center}
+.sdots button::before{content:"";width:8px;height:8px;border-radius:9px;background:rgba(255,255,255,.28);transition:.3s}
+.sdots button[aria-current]::before{width:24px;background:var(--gold)}
+.sbtn:focus-visible,.sdots button:focus-visible,.story summary:focus-visible,.story .less:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.sfine{color:var(--dim);font-size:13px;text-align:center;max-width:640px;margin:22px auto 0}
+.stories.on .sctl{display:flex}
+.stories.on .stage{display:grid;justify-items:center;perspective:1500px;overflow:hidden;overflow:clip;touch-action:pan-y;padding:10px 0}
+.stories.on .story{grid-area:1/1;width:min(720px,100%);margin:0;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:scale(.7);transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .7s,visibility .7s}
+.stories.on .story .who{margin-top:auto;padding-top:28px}
+.stories.on .story.cur{opacity:1;visibility:visible;transform:none;z-index:2}
+.stories.on .story.prev,.stories.on .story.next{opacity:.35;visibility:visible;z-index:1}
+.stories.on .story.prev{transform:translateX(-46%) scale(.82) rotateY(24deg)}
+.stories.on .story.next{transform:translateX(46%) scale(.82) rotateY(-24deg)}
+@media(min-width:901px){.stories.on .stage{-webkit-mask-image:linear-gradient(90deg,transparent,#000 calc(50% - 360px),#000 calc(50% + 360px),transparent);mask-image:linear-gradient(90deg,transparent,#000 calc(50% - 360px),#000 calc(50% + 360px),transparent)}}
+.stories.on.open .story:not(.cur){opacity:0;visibility:hidden}
+@media(max-width:900px){.stories.on .story.prev,.stories.on .story.next{opacity:0}.stories.on .story.prev{transform:translateX(-60%) scale(.9)}.stories.on .story.next{transform:translateX(60%) scale(.9)}}
+@media(max-width:700px){.story{padding:32px 24px}}
 </style>
 </head>
 <body>
@@ -476,6 +515,72 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;color:var(--mute);fo
   </div>
 </section>
 
+<!-- CLIENT STORIES: to add one, copy an <article class="story"> block; the arrows, dots and rotation pick it up automatically -->
+<section id="stories" aria-labelledby="stories-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="mono eyebrow">Client stories</span><h2 id="stories-h">In their own words.</h2></div>
+    </div>
+    <div class="stories rv" role="group" aria-roledescription="carousel" aria-labelledby="stories-h">
+      <div class="stage">
+        <article class="story" aria-label="David H.">
+          <blockquote>They genuinely care about their clients, take the time to listen, and build a program around the individual—not just a standard protocol.</blockquote>
+          <div class="who"><b>David H.</b><span>Luxury Medical Group client</span></div>
+          <details><summary><span class="o">Read David’s full story</span><span class="c">Close David’s story</span></summary><div class="full">
+            <p>Before I met Chandler and Nicole at Luxury Medical Group, I had been struggling with a number of issues with my body. I had low energy, sleepless nights, stubborn fat that I couldn’t seem to lose, gut issues, and difficulty with brain function and mental clarity. Even though I followed a very strict diet and worked out about five days a week, I still wasn’t getting the results I wanted. I couldn’t figure out what was going wrong.</p>
+            <p>Once I met Chandler and Nicole, I realized that my body needed a complete reset. They took the time to understand what I was dealing with and developed a game plan specifically designed for my body and my individual needs—not just a one-size-fits-all program.</p>
+            <p>One of the things that impressed me most was how closely they monitored my progress. They do comprehensive bloodwork every three months to make sure my levels are where they should be, and they are incredibly attentive throughout the process. I would receive text messages almost every other day checking on how I was doing, how I was feeling, and whether I needed anything. That level of personal attention is something you don’t find very often.</p>
+            <p>The changes I have experienced since starting the program have honestly been mind-blowing. My energy levels are incredible—I feel like I have the energy I had when I was a teenager. I have finally lost the stubborn fat I had struggled with for years without changing my diet or workout routine. My brain function and mental clarity have improved tremendously, and my gut issues have resolved. I am now digesting food properly and no longer dealing with the bowel issues I had before.</p>
+            <p>I have also experienced a dramatic reduction in the pain I’ve dealt with for years from racing motocross and doing manual labor. I had been relying on pain medication to manage that pain, and I am no longer taking it because of the improvements I’ve experienced with the peptide therapy I’m currently using.</p>
+            <p>Overall, my quality of life has completely changed. I honestly feel like I’m 39 going on 18!</p>
+            <p>I’ve tried a lot of things throughout my life, including steroids and numerous fat-loss supplements, but this has been, by far, one of the best investments I have ever made in myself and my health.</p>
+            <p>If you are struggling with similar issues, I would highly recommend talking with Chandler and Nicole and seeing if their approach is right for you. They genuinely care about their clients, take the time to listen, and build a program around the individual—not just a standard protocol.</p>
+            <p>Once you experience the difference, you won’t want to go back.</p>
+            <p>Overall rating: A+</p>
+          </div></details>
+        </article>
+        <article class="story" aria-label="Melissa S.">
+          <blockquote>They take the time to listen, understand what you are experiencing, and create a plan tailored to your individual goals.</blockquote>
+          <div class="who"><b>Melissa S.</b><span>Luxury Medical Group client</span></div>
+          <details><summary><span class="o">Read Melissa’s full story</span><span class="c">Close Melissa’s story</span></summary><div class="full">
+            <p>I have had an excellent experience with Luxury Medical Group and would highly recommend them to anyone looking for a more personalized and comprehensive approach to their health.</p>
+            <p>Living with Hashimoto’s has been challenging because the symptoms can extend far beyond thyroid levels. I have dealt with systemic inflammation, joint pain, brain fog and fatigue that could make it difficult to feel like myself and stay on top of everything in my daily life.</p>
+            <p>Since working with Luxury Medical Group and incorporating peptide therapy into my wellness plan, I have noticed a significant difference in how I feel. One of the biggest changes has been my energy level. I no longer feel as consistently drained throughout the day. I have also noticed significantly improved mental clarity and focus, with much less brain fog.</p>
+            <p>Most importantly, I no longer feel like I’m dealing with the systemic inflammation that I was experiencing before. The joint pain and stiffness I previously struggled with have improved substantially. I feel like my body is recovering much better after physical activity. I have also noticed improvements in my overall recovery, energy and ability to stay active.</p>
+            <p>Peptide therapy has been a valuable addition to my overall wellness plan and has helped me feel more like myself again.</p>
+            <p>What I appreciate most about Luxury Medical Group is that they look at the whole person rather than simply treating a lab value or focusing on one symptom. They take the time to listen, understand what you are experiencing, and create a plan tailored to your individual goals.</p>
+            <p>I am extremely happy with my experience and the improvements I have noticed in my energy, mental clarity, joint comfort, inflammation, recovery, and overall quality of life. I would absolutely recommend Luxury Medical Group to anyone dealing with an autoimmune condition who is looking for a more individualized approach to their health and wellness.</p>
+          </div></details>
+        </article>
+        <article class="story" aria-label="Omar R.">
+          <blockquote>Honestly, this is the best shape I’ve been in since graduating from the police academy.</blockquote>
+          <div class="who"><b>Omar R.</b><span>Law enforcement officer</span></div>
+          <details><summary><span class="o">Read Omar’s full story</span><span class="c">Close Omar’s story</span></summary><div class="full">
+            <p class="story-title">My Journey with Luxury Medical Group</p>
+            <p>I’m a 45-year-old male, and I’m currently in my sixth month of peptide treatment with Luxury Medical Group. When I started my journey in March 2026, I weighed 245 lbs. Today, I’m at 210 lbs — a 35-pound difference.</p>
+            <p>My goal was never simply to see a lower number on the scale. I wanted to lose body fat, get toned, improve my fitness, and feel better overall. I’m proud of the progress I’ve made, but one thing I’ve learned throughout this journey is that you still have to put in the work.</p>
+            <p>Peptides are a great tool, but they aren’t a magic pill or miracle drug. You have to be willing to make better choices, eat right, exercise, lift weights, and stay committed to your goals. The treatment is just one part of the equation.</p>
+            <p>Before starting with Luxury Medical Group, getting myself motivated to go to the gym was a constant struggle. I would force myself to show up, work out for 45 minutes to an hour, and leave feeling completely drained.</p>
+            <p>Since beginning my treatment, I’ve noticed a significant difference in my energy, motivation, and overall approach to working out. I actually look forward to going to the gym. My workouts have gone from 45 minutes to sometimes two hours, and I can walk out of the gym feeling energized enough to continue with the rest of my day.</p>
+            <p>As a Law Enforcement Officer, staying fit and healthy isn’t just about looking good — it’s important for doing my job. People call on us when they need help, and I believe we have a responsibility to be physically and mentally prepared to answer that call.</p>
+            <p>Honestly, this is the best shape I’ve been in since graduating from the police academy.</p>
+            <p>What I appreciate most about Luxury Medical Group is that they don’t just focus on one number or one aspect of your health. They work with you to help optimize your health and achieve your individual goals. My journey is far from over, but the results I’ve seen so far have given me even more motivation to keep pushing forward.</p>
+            <p>35 pounds down. Stronger. More energized. More motivated. And still working.</p>
+            <p>I’m proud of how far I’ve come, and I’m excited to see where this journey takes me next. Luxury Medical Group has been an important part of that journey, and I’m glad I made the decision to get started.</p>
+          </div></details>
+        </article>
+      </div>
+      <div class="sctl">
+        <button type="button" class="sbtn" data-prev aria-label="Previous story">←</button>
+        <div class="sdots"></div>
+        <button type="button" class="sbtn" data-next aria-label="Next story">→</button>
+        <button type="button" class="sbtn" data-pause aria-label="Pause rotation"></button>
+      </div>
+    </div>
+    <p class="sfine">Individual experiences. Results vary, and these stories are not a promise of any outcome. Treatment requires medical evaluation and provider approval.</p>
+  </div>
+</section>
+
 <!-- FAQ -->
 <section>
   <div class="wrap split" style="align-items:start">
@@ -611,6 +716,54 @@ document.querySelectorAll('form[data-endpoint]').forEach(function(f){f.addEventL
  fetch(f.getAttribute('data-endpoint'),{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){if(!r.ok)throw new Error(r.status);
   msg(f.getAttribute('data-success')||'Thank you. We received your message.',true);f.dispatchEvent(new CustomEvent('lmg:form-success',{bubbles:true}));f.reset();b.textContent='Sent';})
  .catch(function(){b.disabled=false;b.textContent=t;msg('Something went wrong. Please call or text (720) 615-8162 and our team will help right away.',false);});});});
+</script>
+<script>
+// client stories: rotates every 7s; stops while a story is open, hovered, focused or off screen
+(function(){
+  var root=document.querySelector('.stories');if(!root)return;
+  var stage=root.querySelector('.stage'),items=[].slice.call(root.querySelectorAll('.story')),n=items.length;if(n<2)return;
+  var dots=root.querySelector('.sdots'),pause=root.querySelector('[data-pause]');
+  var cur=0,hover=false,seen=false,timer,off=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  items.forEach(function(el,i){
+    var d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Show story from '+el.getAttribute('aria-label'));d.onclick=function(){go(i)};dots.appendChild(d);
+    var det=el.querySelector('details'),less=document.createElement('button');less.type='button';less.className='less';less.textContent='Show less';
+    less.onclick=function(){det.open=false;det.querySelector('summary').focus({preventScroll:true});el.scrollIntoView({block:'center'})};
+    det.querySelector('.full').appendChild(less);
+    det.addEventListener('toggle',function(){root.classList.toggle('open',!!root.querySelector('details[open]'));arm()});
+  });
+  function arm(){
+    clearTimeout(timer);
+    if(off||hover||!seen||document.hidden||root.querySelector('details[open]')||root.querySelector(':focus-visible'))return;
+    timer=setTimeout(function(){go(cur+1)},7000);
+  }
+  function go(i){
+    cur=(i+n)%n;
+    items.forEach(function(el,k){
+      var on=k===cur;
+      el.classList.toggle('cur',on);
+      el.classList.toggle('next',!on&&k===(cur+1)%n);
+      el.classList.toggle('prev',!on&&n>2&&k===(cur+n-1)%n);
+      el.inert=!on;if(!on)el.querySelector('details').open=false;
+      if(on)dots.children[k].setAttribute('aria-current','true');else dots.children[k].removeAttribute('aria-current');
+    });
+    arm();
+  }
+  function label(){pause.classList.toggle('off',off);pause.setAttribute('aria-label',off?'Start rotation':'Pause rotation')}
+  root.querySelector('[data-prev]').onclick=function(){go(cur-1)};
+  root.querySelector('[data-next]').onclick=function(){go(cur+1)};
+  pause.onclick=function(){off=!off;label();arm()};
+  root.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){hover=true;arm()}});
+  root.addEventListener('pointerleave',function(){hover=false;arm()});
+  root.addEventListener('focusin',arm);root.addEventListener('focusout',function(){setTimeout(arm)});
+  document.addEventListener('visibilitychange',arm);
+  // tap a side card, or swipe
+  stage.addEventListener('click',function(e){var r=items[cur].getBoundingClientRect();if(root.classList.contains('open'))return;if(e.clientX<r.left)go(cur-1);else if(e.clientX>r.right)go(cur+1)});
+  var x0,y0;
+  stage.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+  stage.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(!root.classList.contains('open')&&Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5)go(cur+(dx<0?1:-1))},{passive:true});
+  new IntersectionObserver(function(es){seen=es[es.length-1].isIntersecting;arm()},{threshold:.2}).observe(stage);
+  root.classList.add('on');label();go(0);
+})();
 </script>
 </body>
 </html>
