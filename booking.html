@@ -13,6 +13,9 @@
   <meta property="og:image:alt" content="Luxury Medical Group logo in gold on black">
   <meta name="twitter:card" content="summary_large_image">
 
+  <!-- Google Analytics (GA4) + Meta Pixel -->
+  <script src="/assets/js/lmg-meta.js" defer></script>
+
   <meta
     name="viewport"
     content="width=device-width, initial-scale=1"
@@ -530,11 +533,47 @@ const utmCampaign =
 
           bookingSession.bookableTimeId = time.id;
 
+          trackTimeSelected();
+
           clearBookingResult();
         });
 
         timesContainer.appendChild(button);
       });
+    }
+
+    // Tracking only. Sends no patient details, and an error here must never
+    // affect the booking itself.
+    let timeSelectionTracked = false;
+
+    function trackTimeSelected() {
+      if (timeSelectionTracked) {
+        return;
+      }
+
+      timeSelectionTracked = true;
+
+      try {
+        window.LMGMeta?.initiateCheckout();
+      } catch (error) {
+        console.warn("Tracking error:", error);
+      }
+    }
+
+    function trackBookingConfirmed() {
+      try {
+        if (!window.LMGMeta) {
+          return;
+        }
+
+        window.LMGMeta.scheduleConfirmed(window.LMGMeta.scheduleId());
+
+        if (window.LMGMeta.live) {
+          window.gtag("event", "booking_confirmed");
+        }
+      } catch (error) {
+        console.warn("Tracking error:", error);
+      }
     }
 
     async function loadAvailability(requestedDate = null) {
@@ -690,6 +729,8 @@ const utmCampaign =
           throw new Error(boulevardMessage);
         }
 
+      trackBookingConfirmed();
+
       patientForm.reset();
 dateSelect.disabled = true;
 
@@ -708,6 +749,9 @@ if (
     "authentic-aesthetics"
   ].includes(referralSource)
 ) {
+  // Give the booking event a moment to send before leaving the page.
+  await new Promise((resolve) => setTimeout(resolve, 500));
+
   window.location.href =
     "/thank-you.html?source=" +
     encodeURIComponent(referralSource);
