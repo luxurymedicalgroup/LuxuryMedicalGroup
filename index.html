@@ -104,29 +104,15 @@ section{padding:130px 0;position:relative}
 .statement .w.on{color:var(--text)}
 .statement .w.g.on{color:var(--gold2)}
 
-/* dashboard */
 .split{display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:center}
 @media(max-width:900px){.split{grid-template-columns:1fr;gap:48px}}
-.dash{position:relative;border-radius:28px;padding:26px;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.01));border:1px solid var(--line);box-shadow:0 40px 120px -40px rgba(201,164,92,.35),inset 0 1px 0 rgba(255,255,255,.08);transform:perspective(1400px) rotateY(-8deg) rotateX(4deg);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.dash:hover{transform:perspective(1400px) rotateY(0) rotateX(0)}
-.dash-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
-.dash-top .live{font-family:var(--mono);font-size:11px;color:#5BD68A;letter-spacing:.1em}
-.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tile{border:1px solid var(--line);border-radius:18px;padding:18px;background:rgba(0,0,0,.35)}
-.tile.wide{grid-column:span 2}
-.tile .k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
-.tile .v{font-size:24px;font-weight:300;margin-top:6px}
-.tile .s{font-size:13px;color:var(--mute)}
-.bar{height:6px;border-radius:9px;background:rgba(255,255,255,.06);margin-top:14px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--grad);border-radius:9px;transition:width 1.8s cubic-bezier(.2,.8,.2,1)}
-.in .bar i{width:var(--w)}
-.timeline{display:flex;gap:6px;margin-top:14px}
-.timeline span{flex:1;height:34px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid var(--line);position:relative}
-.timeline span.on{background:rgba(201,164,92,.18);border-color:var(--line2)}
-.timeline span.on::after{content:"";position:absolute;inset:auto 0 6px;margin:auto;width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
-.temp{display:flex;align-items:end;gap:4px;height:46px;margin-top:12px}
-.temp b{flex:1;background:linear-gradient(to top,rgba(110,190,255,.15),rgba(110,190,255,.7));border-radius:3px}
-.note{font-size:12px;color:var(--dim);margin-top:14px;font-family:var(--mono);letter-spacing:.04em}
+/* care + patient portal */
+.care{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:end}
+.portal{display:grid;grid-template-columns:1fr minmax(0,340px);gap:80px;align-items:center;margin-top:110px}
+.portal h3{font-size:20px;font-weight:400;margin-top:34px}
+.portal h3+.checks{margin-top:18px}
+.portal video{width:100%;height:auto;aspect-ratio:720/1422;object-fit:cover;background:#000;border:1px solid var(--line2);border-radius:36px;box-shadow:0 0 0 8px rgba(201,164,92,.07),0 40px 120px -30px rgba(201,164,92,.35);display:block}
+@media(max-width:900px){.care{grid-template-columns:1fr;gap:0}.portal{grid-template-columns:1fr;gap:44px;justify-items:center;margin-top:80px}.portal video{max-width:320px}}
 .checks{list-style:none;margin-top:34px;display:grid;gap:14px}
 .checks li{display:flex;gap:14px;align-items:flex-start;color:var(--mute)}
 .checks li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;border:1px solid var(--line2);background:radial-gradient(circle,var(--gold) 0 3px,transparent 4px)}
@@ -341,13 +327,15 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;color:var(--mute);fo
   </div>
 </section>
 
-<!-- DASHBOARD -->
+<!-- CARE + PATIENT PORTAL -->
 <section style="padding-top:20px">
-  <div class="wrap split">
-    <div class="rv">
-      <span class="mono eyebrow">Concierge, by design</span>
-      <h2 style="margin:18px 0 22px">Your care, always in view.</h2>
-      <p class="lead">Concierge care by telehealth, led by certified peptide specialists. A dedicated team checks in every week, and every order is cold-shipped to your door.</p>
+  <div class="wrap">
+    <div class="care rv">
+      <div>
+        <span class="mono eyebrow">Concierge, by design</span>
+        <h2 style="margin:18px 0 22px">Your care, always in view.</h2>
+        <p class="lead">Concierge care by telehealth, led by certified peptide specialists. A dedicated team checks in every week, and every order is cold-shipped to your door.</p>
+      </div>
       <ul class="checks">
         <li><span><b>Weekly check-ins</b> from your care coordinator team</span></li>
         <li><span><b>Direct access</b> when you need it, 8 AM to 11 PM MT, 7 days a week</span></li>
@@ -355,39 +343,22 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;color:var(--mute);fo
         <li><span><b>Optional lab panel</b> for a one-time $300, not a monthly charge</span></li>
       </ul>
     </div>
-    <div class="dash rv" id="dash">
-      <div class="dash-top">
-        <span class="mono" style="color:var(--text)">Member overview</span>
-        <span class="live">● ACTIVE</span>
+    <div class="portal" id="patient-portal">
+      <div class="rv">
+        <span class="mono eyebrow">LMG Patient Portal</span>
+        <h2 style="margin:18px 0 22px">Your Treatment, Fully Visible</h2>
+        <p class="lead">The LMG Patient Portal is your personal health dashboard, built so you always know exactly where you stand. No guessing, no digging through texts or paperwork. Everything is organized, up to date and right on your phone.</p>
+        <h3>What's inside</h3>
+        <ul class="checks">
+          <li><span><b>Your dose plan:</b> units, mg per dose, how often to take it and mixing instructions, laid out on clear dose cards</span></li>
+          <li><span><b>What's coming up:</b> see your next doses at a glance so you never miss one</span></li>
+          <li><span><b>Supply tracking:</b> know how many days of supply you have left before you run out</span></li>
+          <li><span><b>Labs and biological age:</b> follow your results and see how your body is responding over time</span></li>
+          <li><span><b>Membership in one place:</b> your plan details and benefits, always accessible</span></li>
+        </ul>
+        <p class="lead" style="margin-top:28px">The result: a premium, high-tech experience that keeps you confident, consistent and connected to your care team. It's on your phone 24/7.</p>
       </div>
-      <div class="dash-grid">
-        <div class="tile wide">
-          <div class="k">Program</div>
-          <div class="v">Medical weight management</div>
-          <div class="s">Provider-approved plan · Week 6</div>
-          <div class="bar"><i style="--w:46%"></i></div>
-        </div>
-        <div class="tile">
-          <div class="k">Next check-in</div>
-          <div class="v">Thu · 9:30 AM</div>
-          <div class="timeline"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></div>
-        </div>
-        <div class="tile">
-          <div class="k">Shipment</div>
-          <div class="v">In transit</div>
-          <div class="s">Cold chain</div>
-          <div class="temp"><b style="height:40%"></b><b style="height:55%"></b><b style="height:48%"></b><b style="height:52%"></b><b style="height:45%"></b><b style="height:50%"></b><b style="height:47%"></b><b style="height:53%"></b></div>
-        </div>
-        <div class="tile wide" style="display:flex;justify-content:space-between;align-items:center;gap:16px">
-          <div><div class="k">Care team</div><div class="s" style="margin-top:6px">Physician · Peptide specialist · Coordinator</div></div>
-          <div style="display:flex">
-            <img src="assets/img/dr-hill.jpg" alt="" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid #111">
-            <img src="assets/img/chandler-phillips.jpg" alt="" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid #111;margin-left:-10px">
-            <img src="assets/img/nicole-reinhardt.jpg" alt="" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid #111;margin-left:-10px">
-          </div>
-        </div>
-      </div>
-      <div class="note">Illustration of the member experience. Not real patient data.</div>
+      <video class="rv" data-lazy-autoplay muted loop playsinline controls preload="none" width="720" height="1422" aria-label="Scrolling through a client's plan in the LMG Patient Portal" poster="assets/img/lmg-portal-poster.jpg" src="assets/video/lmg-portal.mp4"></video>
     </div>
   </div>
 </section>
