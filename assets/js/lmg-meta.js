@@ -117,7 +117,11 @@
        confirms, using this same id. Call before submitting, pass the returned id as metaEventId
        along with LMGMeta.cookies(), then call LMGMeta.scheduleConfirmed(id) when it succeeds. */
     scheduleId: function () { return newId('Schedule'); },
-    scheduleConfirmed: function (id) { track('Schedule', {}, id); },
+    scheduleConfirmed: function (id) {
+      track('Schedule', {}, id);
+      /* Google Ads "Book appointment" conversion (GA4 event imported into Ads). No patient details. */
+      if (LIVE) window.gtag('event', 'ads_conversion_Book_appointment_1');
+    },
     cookies: function () { return { fbp: cookie('_fbp'), fbc: fbc(), eventSourceUrl: location.href.split('#')[0] }; }
   };
 
