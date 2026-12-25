@@ -33,7 +33,9 @@
 /* Phones: tighten the intro so the à la carte price shows on the first screen */
 @media (max-width:640px){
 #main > section[data-fx]{padding-top:24px!important;padding-bottom:20px!important;gap:10px!important}
-#main > section[aria-labelledby="a-la-carte"] > .lux-card{padding:20px 24px!important}
+#main > section[aria-labelledby="a-la-carte"] > .lux-card{padding:16px 24px 20px!important}
+#main > section[aria-labelledby="a-la-carte"] p span:last-child{font-size:28px!important}
+#main > section[aria-labelledby="a-la-carte"] .lux-card > div:first-child{gap:4px!important}
 }
 </style>
 </head>
@@ -62,7 +64,10 @@
 <div class="lux-card" style="border: 1px solid rgba(232,214,170,0.14); padding: 32px 36px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px">
 <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 8px">
 <h2 data-polished id="a-la-carte" style="margin: 0; font-family: Jost, system-ui, sans-serif; font-weight: 600; font-size: 26px">À la carte options</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 40px">
 <p style="margin: 0; color: #F4EFE6; font-size: 20px">GLP-1 programs <span style="color: #9C978E; font-size: 15px">starting at</span> <span style="font-family: Jost, system-ui, sans-serif; font-size: 40px; line-height: 1; color: #D6B06A">$149</span></p>
+<p style="margin: 0; color: #F4EFE6; font-size: 20px">Peptides <span style="color: #9C978E; font-size: 15px">starting at</span> <span style="font-family: Jost, system-ui, sans-serif; font-size: 40px; line-height: 1; color: #D6B06A">$200</span></p>
+</div>
 <p style="margin: 0; color: #D8D3C9">We do have à la carte options. Speak to the peptide specialist during your consultation for those.</p>
 </div>
 <a href="../booking.html" style="border: 1px solid #D6B06A; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.12em; font-size: 13px; background: rgba(5,5,5,0.4); color: #F4EFE6; text-decoration: none; text-align: center; padding: 15px 26px">Start with a consultation</a>
