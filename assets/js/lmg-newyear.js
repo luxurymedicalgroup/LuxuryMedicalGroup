@@ -40,7 +40,9 @@
     var row = a.parentElement, line = d.createElement('p');
     var centered = getComputedStyle(row).justifyContent === 'center' || getComputedStyle(row).textAlign === 'center';
     line.setAttribute('data-lmg-ny', '');
-    line.style.cssText = 'margin:18px 0;max-width:none;width:100%;text-wrap:balance;flex:0 0 100%;font-size:19px;line-height:1.4;font-weight:500;color:inherit;text-align:' + (centered ? 'center' : 'left');
+    /* In a column (a price card) the basis is a height: 100% would push the button out of view. */
+    var column = getComputedStyle(row).flexDirection.indexOf('column') === 0;
+    line.style.cssText = 'margin:18px 0;max-width:none;width:100%;text-wrap:balance;flex:0 0 ' + (column ? 'auto' : '100%') + ';font-size:19px;line-height:1.4;font-weight:500;color:inherit;text-align:' + (centered ? 'center' : 'left');
     line.textContent = OFFER + ': ' + DEAL + '. Memberships only.';
     /* A row of buttons gets the line above it; a link sitting among text gets it just before. */
     var onlyLinks = [].every.call(row.children, function (c) { return /^(A|BUTTON)$/.test(c.tagName); });
