@@ -36,6 +36,8 @@
   }
 
   function offerLine() {
+    /* Pages with their own offer line (the /start/ ad pages) mark it data-lmg-ny-line: no second copy. */
+    if (d.querySelector('[data-lmg-ny-line]')) return;
     var a = closingLink(); if (!a) return;
     var row = a.parentElement, line = d.createElement('p');
     var centered = getComputedStyle(row).justifyContent === 'center' || getComputedStyle(row).textAlign === 'center';
