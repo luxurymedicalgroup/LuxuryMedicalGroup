@@ -48,6 +48,8 @@
 <span style="color: #D6B06A; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase">2-minute eligibility quiz</span>
 <h1 style="margin: 0; font-family: Jost, system-ui, sans-serif; font-weight: 500; font-size: 43px; line-height: 1.12; text-transform: uppercase; letter-spacing: 0.04em">Find your program</h1>
 <p style="margin: 0; color: #D8D3C9; max-width: 640px">Answer a few quick questions and we will match you with the program and membership that fit your goals. Then book your free consultation.</p>
+<a data-quiz-skip href="../booking.html" style="margin-top:6px;display:inline-block;background:transparent;color:#F4EFE6;border:1px solid #D6B06A;border-radius:999px;font-family:Jost,system-ui,sans-serif;font-size:14px;font-weight:600;padding:12px 24px;text-decoration:none;text-transform:uppercase;letter-spacing:.08em">Skip the quiz, book a free consult &rarr;</a>
+<span style="font-size:13px;color:#9C978E">Already know you want to talk with a provider? Go straight to booking.</span>
 </div>
 
 <div class="lux-card featured" data-quiz aria-live="polite" style="border: 1px solid #D6B06A; background: #0E0E12; border-radius: 18px; padding: 32px; display: flex; flex-direction: column; gap: 18px">
@@ -156,6 +158,9 @@ if(mg){var ml=document.getElementById('calc-ml'),dose=document.getElementById('c
 var L={};document.querySelectorAll('[data-quiz-link]').forEach(function(a){L[a.getAttribute('data-quiz-link')]=a.getAttribute('href');});
 var GOALS=[['weight','Lose weight'],['recovery','Recover from an injury'],['performance','Performance, energy and strength'],['aging','Healthy aging and longevity'],['hormone','Hormone support']];
 var A={goal:null,extras:[],ft:'',inch:'',lbs:'',cond:null,safety:[],who:null,where:null};var step=0;
+var EQ=[],ER=false,maxSeen=-1;function ev(n,p){p=p||{};if(ER&&window.gtag){try{window.gtag('event',n,p);}catch(e){}}else EQ.push([n,p]);}
+document.addEventListener('DOMContentLoaded',function(){ER=true;EQ.forEach(function(x){ev(x[0],x[1]);});EQ=[];});
+var sk=document.querySelector('[data-quiz-skip]');if(sk)sk.addEventListener('click',function(){ev('quiz_skip_to_booking',{quiz_step:maxSeen+1});});
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function steps(){var s=['goal','extras'];if(A.goal==='weight'||A.extras.indexOf('weight')>-1)s.push('body');s.push('safety','who','where');return s;}
 var BTN='text-align:left;background:#07070A;color:#F4EFE6;border:1px solid rgba(232,214,170,0.28);border-radius:14px;padding:16px 18px;font-family:Jost,system-ui,sans-serif;font-size:16px;cursor:pointer;width:100%';
@@ -177,9 +182,9 @@ function render(){var S=steps(),k=S[step],n=step+1,t=S.length,last=step===t-1,h=
  else if(k==='safety'){h=head(n,t,'Do any of these apply to you?','Choose any that apply. This helps your provider prepare, and it does not rule you out.')+opts([['preg','Pregnant, breastfeeding or planning a pregnancy'],['mtc','Personal or family history of medullary thyroid cancer or MEN2'],['panc','History of pancreatitis'],['t1d','Type 1 diabetes'],['none','None of these']],A.safety,true)+nav(A.safety.length>0,last);}
  else if(k==='who'){h=head(n,t,'Do you serve or have you served?','Eligible first responders and veterans receive 20% off memberships.')+opts([['fr','Police, fire, EMS, dispatch or corrections'],['vet','Military veteran'],['no','Neither']],A.who,false)+nav(!!A.who,last);}
  else if(k==='where'){h=head(n,t,'Where do you live?')+opts([['co','Colorado'],['us','Another U.S. state'],['intl','Outside the United States']],A.where,false)+nav(!!A.where,last);}
- root.innerHTML=h;wire(k);}
+ root.innerHTML=h;wire(k);if(step>maxSeen){maxSeen=step;ev(step===0?'quiz_view':'quiz_step',{quiz_step:n,quiz_step_name:k,quiz_total_steps:t});}}
 function wire(k){root.querySelectorAll('[data-v]').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-v');
-  if(k==='goal'){A.goal=v;A.extras=A.extras.filter(function(x){return x!==v;});}
+  if(k==='goal'){if(!A.goal)ev('quiz_start',{});A.goal=v;A.extras=A.extras.filter(function(x){return x!==v;});}
   else if(k==='extras'){var i=A.extras.indexOf(v);if(i>-1)A.extras.splice(i,1);else A.extras.push(v);}
   else if(k==='body')A.cond=v;
   else if(k==='safety'){if(v==='none')A.safety=A.safety.indexOf('none')>-1?[]:['none'];else{A.safety=A.safety.filter(function(x){return x!=='none';});var j=A.safety.indexOf(v);if(j>-1)A.safety.splice(j,1);else A.safety.push(v);}}
@@ -210,7 +215,8 @@ function result(){var wantsW=A.goal==='weight'||A.extras.indexOf('weight')>-1,b=
  '<div style="display:flex;flex-direction:column;gap:10px"><span style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9C978E">All memberships at a glance</span>'+'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px">'+Object.keys(PLANS).map(function(k){var on=k===plan;return '<div style="border:1px solid '+(on?'#D6B06A':'rgba(232,214,170,0.14)')+';border-radius:12px;padding:12px;background:'+(on?'rgba(201,164,92,.1)':'#07070A')+';display:flex;flex-direction:column;gap:4px"><span style="font-family:Jost,system-ui,sans-serif;font-size:16px">'+k+'</span>'+(on?'<span style="font-size:11px;color:#D6B06A;letter-spacing:.08em;text-transform:uppercase">Your match</span>':(k==='Platinum'?'<span style="font-size:11px;color:#9C978E;letter-spacing:.08em;text-transform:uppercase">Most chosen</span>':''))+'<span style="color:#D6B06A;font-size:15px">$'+PLANS[k].p+'/mo</span><span style="font-size:13px;color:#D8D3C9">'+PLANS[k].s+'</span></div>';}).join('')+'</div></div>'+
  '<div style="display:flex;flex-wrap:wrap;gap:12px;padding-top:6px"><a href="'+L.book+'" style="'+GOLD+'">Book your free consultation</a><a href="'+L[prog[1]]+'" style="'+GHOST+'">Learn about '+prog[0].toLowerCase()+'</a><a href="'+L.memberships+'" style="'+GHOST+'">Compare memberships</a>'+(disc?'<a href="'+L.responders+'" style="'+GHOST+'">First responder program</a>':'')+'</div>'+
  '<button type="button" data-restart style="align-self:flex-start;background:none;border:0;color:#9C978E;text-decoration:underline;cursor:pointer;font-family:inherit;font-size:14px;padding:0">Start over</button>';
- root.querySelector('[data-restart]').addEventListener('click',function(){A={goal:null,extras:[],ft:'',inch:'',lbs:'',cond:null,safety:[],who:null,where:null};step=0;render();});}
+ ev('quiz_complete',{});root.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){ev(a.getAttribute('href')===L.book?'quiz_book_click':'quiz_result_link',{});});});
+ root.querySelector('[data-restart]').addEventListener('click',function(){A={goal:null,extras:[],ft:'',inch:'',lbs:'',cond:null,safety:[],who:null,where:null};step=0;maxSeen=-1;render();});}
 render();})();
 (function(){var h=document.querySelector('header');if(!h)return;var b=h.querySelector('a[style*="linear-gradient(120deg"]');var q=document.querySelector('footer a[href*="eligibility-quiz"]');if(!b||!q)return;
 var bar=document.createElement('div');bar.className='mbar';bar.innerHTML='<a class="mbar-q" href="'+q.getAttribute('href')+'">Take the quiz</a><a class="mbar-b" href="'+b.getAttribute('href')+'">Free consultation</a>';document.body.appendChild(bar);})();
