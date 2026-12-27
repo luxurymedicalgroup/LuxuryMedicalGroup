@@ -34,7 +34,7 @@ body = "\n\n".join([
         "<strong>Cold-shipped to your door.</strong> Orders arrive in temperature-controlled packaging.",
         "<strong>Weekly check-ins.</strong> Your care team checks in every week and adjusts your plan as you progress."]),
     H2.format(id="pair", t="Hormones and metabolism work together"),
-    P.format(t="Excess body fat, poor sleep and chronic stress all affect hormone balance. That is why hormone support often pairs with our medical weight management, sleep strategy and strength training guidance, so your plan works on the whole picture."),
+    P.format(t="Excess body fat, poor sleep and chronic stress all affect hormone balance. That is why hormone support often pairs with our medical weight management, general sleep and strength training education, so your plan works on the whole picture."),
     H2.format(id="cost", t="Memberships"),
     P.format(t='Peptide memberships start at $499 per month for 3 peptides (Triple Stack) or $699 per month for 4 (Quad Stack). Plans that add a GLP-1 program run $699 to $999 per month. There are no startup fees, and you can cancel anytime before your next billing date. <a href="Memberships.dc.html">Compare memberships</a>.'),
 ])

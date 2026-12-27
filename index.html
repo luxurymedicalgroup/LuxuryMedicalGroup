@@ -204,6 +204,20 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;color:var(--mute);fo
 @media(max-width:1180px){.brand{font-size:12px;letter-spacing:.1em}.links{gap:12px}}
 @media(max-width:1160px){.more>button{display:none}.more,.more-menu{display:contents!important}.links a[href$="faq/"]{order:98}.links a[href$="partners/"]{order:99}.links a[href*="portal."]{order:100}}
 @media(min-width:1341px){.nav{width:min(1290px,94vw)}}
+.tdd{position:relative}
+.tddbtn{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0;white-space:nowrap}
+.tddbtn:hover,.tdd.open .tddbtn{color:var(--text)}
+.tddmenu{position:absolute;top:calc(100% + 18px);left:-20px;min-width:210px;display:none;flex-direction:column;padding:10px;border-radius:20px;background:rgba(10,10,12,.98);border:1px solid var(--line);backdrop-filter:blur(18px);z-index:60}
+.tddmenu::before{content:"";position:absolute;left:0;right:0;top:-18px;height:18px}
+.tddmenu a{padding:10px 14px;border-radius:12px;white-space:nowrap}
+.tddmenu a:hover{background:rgba(201,164,92,.08);color:var(--text)}
+@media(min-width:1161px){.tdd:hover .tddmenu,.tdd:focus-within .tddmenu,.tdd.open .tddmenu{display:flex}}
+@media(max-width:1160px){header.open .tdd{border-bottom:1px solid var(--line)}
+  header.open .tddbtn{display:flex;width:100%;justify-content:space-between;align-items:center;padding:14px 0;font-size:17px;color:var(--text);text-align:left}
+  .tdd.open .tddbtn span{transform:rotate(180deg)}
+  .tddmenu{position:static;display:none;min-width:0;padding:0 0 6px 16px;border:0;border-radius:0;background:none;backdrop-filter:none}
+  .tdd.open .tddmenu{display:flex}
+  header.open .tddmenu a{padding:12px 0;font-size:16px;border-bottom:0;border-radius:0}}
 .hero-cta .quizbtn{border-color:var(--line2)}
 .intro{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:80px;align-items:center}
 .intro video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000;border:1px solid var(--gold);border-radius:999px 999px 26px 26px;box-shadow:0 0 0 8px rgba(201,164,92,.07),0 40px 90px rgba(0,0,0,.7);display:block}
@@ -267,8 +281,13 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;color:var(--mute);fo
   <nav class="nav" aria-label="Main">
     <a class="brand" href="./"><img src="assets/lmg-mark.png" alt="">LUXURY MEDICAL GROUP</a>
     <div class="links">
-      <a href="medical-weight-loss/">Weight loss</a>
-      <a href="injury-recovery/">Recovery</a>
+      <div class="tdd"><button type="button" class="tddbtn" aria-expanded="false" aria-haspopup="true">Treatments <span aria-hidden="true">▾</span></button><div class="tddmenu">
+        <a href="medical-weight-loss/">Weight loss</a>
+        <a href="injury-recovery/">Recovery</a>
+        <a href="performance/">Performance</a>
+        <a href="hormone-support/">Hormone support</a>
+        <a href="eligibility-quiz/">Find your program</a>
+      </div></div>
       <a href="memberships-pricing/">Memberships</a>
       <a href="peptide-library/">Peptides</a>
       <a href="first-responders/">First responders</a>
@@ -392,7 +411,7 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;color:var(--mute);fo
       <a class="card big rv" href="medical-weight-loss/">
         <svg class="glyph" viewBox="0 0 200 200" fill="none" stroke="#C9A45C" stroke-width=".6"><circle cx="100" cy="100" r="90"/><circle cx="100" cy="100" r="65"/><circle cx="100" cy="100" r="40"/><path d="M10 100h180M100 10v180"/></svg>
         <span class="ix">01 / WEIGHT</span>
-        <div><h3>Medical weight management</h3><p>GLP-1 medicines when clinically appropriate, with nutrition and body-composition guidance.</p><div class="more">Learn more →</div></div>
+        <div><h3>Medical weight management</h3><p>GLP-1 medicines when clinically appropriate, plus general nutrition and body-composition education.</p><div class="more">Learn more →</div></div>
       </a>
       <a class="card big rv" href="peptide-library/">
         <svg class="glyph" viewBox="0 0 200 200" fill="none" stroke="#C9A45C" stroke-width=".7"><g id="hx"><circle cx="40" cy="60" r="6"/><circle cx="80" cy="40" r="6"/><circle cx="120" cy="60" r="6"/><circle cx="160" cy="40" r="6"/><circle cx="80" cy="100" r="6"/><circle cx="120" cy="140" r="6"/><circle cx="160" cy="120" r="6"/><path d="M45 57l30-14M85 43l30 14M125 57l30-14M80 46v48M84 104l32 32M124 137l32-15M120 66v68"/></g></svg>
@@ -623,7 +642,7 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;color:var(--mute);fo
       <div><h4>Locations</h4><a href="locations/denver/">Denver</a><a href="locations/colorado-springs/">Colorado Springs</a><a href="locations/aspen/">Aspen</a><a href="locations/vail/">Vail</a><a href="locations/">All 50 states</a></div>
       <div><h4>Company</h4><a href="about/">About and our physician</a><a href="partners/">Partner with us</a><a href="learn/">Learning center</a><a href="faq/">FAQ</a><a href="safety-and-eligibility/">Safety and eligibility</a></div>
     </div>
-    <div class="legal"><span>© 2026 Luxury Medical Group INC. Treatment requires medical evaluation and provider approval. Results vary. Not for emergencies: call 911.</span><span>We do not bill insurance.</span></div>
+    <div class="legal"><span>© 2026 Luxury Medical Group INC. Treatment requires medical evaluation and provider approval. Results vary. Nutrition, strength, sleep and recovery information is general wellness education, not personalized coaching or medical advice. Not for emergencies: call 911.</span><span>We do not bill insurance.</span></div>
   </div>
 </footer>
 
@@ -632,6 +651,7 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;color:var(--mute);fo
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   // menu
   var hdr=document.getElementById('hdr');document.getElementById('menu').onclick=function(){hdr.classList.toggle('open')};
+  var tdd=document.querySelector('.tdd');if(tdd){var tb=tdd.querySelector('.tddbtn');tb.onclick=function(e){e.stopPropagation();var o=tdd.classList.toggle('open');tb.setAttribute('aria-expanded',o)};document.addEventListener('click',function(e){if(!tdd.contains(e.target)){tdd.classList.remove('open');tb.setAttribute('aria-expanded','false')}})}
   // progress
   var pb=document.getElementById('prog');
   addEventListener('scroll',function(){var h=document.documentElement;pb.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});

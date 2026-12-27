@@ -162,7 +162,7 @@ body2 = "\n\n".join([
     P.format(t="Medication changes appetite, but habits decide what happens over the long term. Building strength, eating enough protein and staying active help ensure that most of the weight you lose is fat and that you keep the muscle that supports your metabolism."),
     H2.format(id="lmg", t="How we support you"),
     ul(["Weekly check-ins with your care coordinator team to keep you on track.",
-        "Nutrition and body-composition guidance built around your plan.",
+        "General nutrition and body-composition education to go with your plan.",
         "A provider who adjusts treatment as your body changes.",
         "Co-founder Nicole Reinhardt brings a background in personal training and nutrition coaching."]),
 ])
@@ -213,7 +213,7 @@ if "--recovery" in sys.argv:
         H2.format(id="plan", t="How we build an injury recovery plan"),
         ul(["An evaluation of your injury, history, goals and any surgeon or physical therapist instructions.",
             "Coordination with physical therapists, chiropractors and orthopedic specialists in our partner network.",
-            "Nutrition and sleep guidance to support repair.",
+            "General nutrition and sleep education to support repair.",
             "Peptide options considered by your peptide specialist only where legally available and clinically appropriate.",
             "Weekly check-ins with your care coordinator team as you progress."]),
         H2.format(id="status", t="The legal status of recovery peptides"),

@@ -23,6 +23,14 @@
     btn.addEventListener('click', function () { set(!hdr.classList.contains('open')); });
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
     each('#v6links a', function (a) { a.addEventListener('click', function () { set(false); }); });
+    var dd = hdr.querySelector('.v6-dd');
+    if (dd) {
+      var db = dd.querySelector('.v6-ddbtn');
+      var dset = function (on) { dd.classList.toggle('open', on); db.setAttribute('aria-expanded', on ? 'true' : 'false'); };
+      db.addEventListener('click', function (e) { e.stopPropagation(); dset(!dd.classList.contains('open')); });
+      document.addEventListener('click', function (e) { if (!dd.contains(e.target)) dset(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') dset(false); });
+    }
   }
 
   function progress() {

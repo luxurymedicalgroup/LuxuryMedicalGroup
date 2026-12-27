@@ -48,7 +48,7 @@ body = "\n\n".join([
         "<strong>Manage weight and blood sugar.</strong> Metabolic health and mitochondrial health move together.",
         "<strong>Track your numbers.</strong> Body composition, blood sugar, lipids and inflammation markers show whether your plan is working."]),
     H2.format(id="lmg", t="How Luxury Medical Group helps"),
-    P.format(t="Our healthy aging care starts with your metabolic health, because energy, body composition and longevity are connected at the cellular level. Your peptide specialist builds a personalized plan that can combine nutrition, training guidance, metabolic care and peptide options, and your care team checks in every week to keep you on track."),
+    P.format(t="Our healthy aging care starts with your metabolic health, because energy, body composition and longevity are connected at the cellular level. Your peptide specialist builds a personalized plan that can combine metabolic care and peptide options with general nutrition and training education, and your care team checks in every week to keep you on track."),
 ])
 faqs = [
     ("What do mitochondria have to do with aging?", "Mitochondria make the energy your cells run on. Researchers list mitochondrial dysfunction as one of twelve hallmarks of aging, because less efficient mitochondria are linked to lower energy, muscle loss and slower repair."),
