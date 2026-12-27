@@ -666,11 +666,12 @@ def main():
 
 
 # Old live-site URLs -> new pages (301). Pages that must keep working as-is at launch
-# (booking.html, thank-you.html, privacy.html, hipaa.html and the partner referral pages
+# (booking.html, thank-you.html, hipaa.html and the partner referral pages
 # jesse/karmel/sophia/Authentic/fit-responder) are copied over unchanged, not redirected.
 REDIRECTS = {
     "/index.html": "/",
     "/about.html": "/about/",
+    "/privacy.html": "/privacy-policy/",
     "/calculator.html": "/patient-tools/dosing-calculator/",
     "/wellness-partner.html": "/partners/",
     "/sema.html": "/medical-weight-loss/",
