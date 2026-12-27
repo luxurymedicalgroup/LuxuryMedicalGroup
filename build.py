@@ -62,7 +62,7 @@ PAGES = {
     "SemaVsTirzArticle.dc.html": ("learn/semaglutide-vs-tirzepatide/", "Semaglutide vs Tirzepatide (2026): Results, Side Effects & Cost | LMG",
         "Tirzepatide produced 20.2% vs 13.7% weight loss in the head-to-head SURMOUNT-5 trial. Compare mechanism, side effects and 2026 cash prices."),
     "WeightLossCostArticle.dc.html": ("learn/concierge-weight-loss-cost/", "How Much Does Concierge Weight Loss Cost in 2026? | Luxury Medical Group",
-        "Concierge medical weight loss pricing from $179 to $999 per month, what is included, how it compares with brand self-pay prices and what to ask."),
+        "Concierge medical weight loss pricing from $99 to $999 per month, what is included, how it compares with brand self-pay prices and what to ask."),
     "PeptideCostArticle.dc.html": ("learn/peptide-therapy-cost/", "How Much Does Peptide Therapy Cost? | Luxury Medical Group",
         "Peptide therapy memberships from $499 to $999 per month, what drives cost and how to judge peptide quality and evidence."),
     "ConciergeVsAppsArticle.dc.html": ("learn/concierge-vs-glp-1-apps/", "Concierge Weight Loss vs GLP-1 Telehealth Apps | Luxury Medical Group",

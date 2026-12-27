@@ -50,7 +50,7 @@ body = "\n\n".join([
     ]),
     H2.format(id="cost", t="Cost: what you pay in 2026"),
     P.format(t="List prices for both brands run around $1,000 or more per month, but manufacturer self-pay programs have brought cash prices down sharply. As of 2026, Zepbound self-pay pricing runs about $299 to $449 per month depending on dose, and Wegovy self-pay pricing runs about $199 to $349 per month."),
-    P.format(t="At Luxury Medical Group, semaglutide programs start at $179 per month and tirzepatide programs at $279 per month, each including a provider evaluation, weekly care coordinator check-ins and cold shipping to your home. Memberships that pair a GLP-1 with peptide options run $699 to $999 per month."),
+    P.format(t="At Luxury Medical Group, semaglutide programs start at $99 per month and tirzepatide programs at $229 per month, each including a provider evaluation, weekly care coordinator check-ins and cold shipping to your home. Memberships that pair a GLP-1 with peptide options run $699 to $999 per month."),
     H2.format(id="which", t="Which one is right for you?"),
     ul(["Tirzepatide produced more weight loss on average in the head-to-head trial.",
         "Semaglutide has a longer track record and is the only one of the two with an oral option.",
@@ -79,11 +79,11 @@ fix("SemaVsTirzArticle.dc.html")
 # ======================= 2. Cost of concierge weight loss =======================
 body = "\n\n".join([
     H2.format(id="short", t="The short answer"),
-    P.format(t="Concierge medical weight loss at Luxury Medical Group costs $179 to $999 per month depending on the program. A GLP-1 program alone starts at $179 per month for semaglutide or $279 for tirzepatide, and full memberships that add peptide options and priority support run $699 to $999 per month."),
+    P.format(t="Concierge medical weight loss at Luxury Medical Group costs $99 to $999 per month depending on the program. A GLP-1 program alone starts at $99 per month for semaglutide or $229 for tirzepatide, and full memberships that add peptide options and priority support run $699 to $999 per month."),
     H2.format(id="pricing", t="Luxury Medical Group pricing"),
     table(["Program", "Monthly", "What is included"], [
-        ["Semaglutide program", "$179", "Provider evaluation, medication if eligible, weekly check-ins"],
-        ["Tirzepatide program", "$279", "Provider evaluation, medication if eligible, weekly check-ins"],
+        ["Semaglutide program", "$99", "Provider evaluation, medication if eligible, weekly check-ins"],
+        ["Tirzepatide program", "$229", "Provider evaluation, medication if eligible, weekly check-ins"],
         ["Silver membership", "$699", "GLP-1 program plus 2 peptide options"],
         ["Gold membership", "$799", "GLP-1 program plus 3 peptide options, priority support"],
         ["Platinum membership", "$999", "GLP-1 program plus 4 peptide options, priority support"],
@@ -105,7 +105,7 @@ body = "\n\n".join([
         "Are labs included or extra, and are there cancellation terms?"]),
 ])
 faqs = [
-    ("How much does medical weight loss cost per month?", "At Luxury Medical Group, $179 to $999 per month depending on the program. Brand-name medication alone through 2026 self-pay programs runs about $199 to $449 per month."),
+    ("How much does medical weight loss cost per month?", "At Luxury Medical Group, $99 to $999 per month depending on the program. Brand-name medication alone through 2026 self-pay programs runs about $199 to $449 per month."),
     ("Does insurance cover concierge weight loss?", "Luxury Medical Group is cash-pay and does not bill insurance."),
     ("Are labs included?", "Labs are not included in memberships. A comprehensive lab panel is available as a one-time $300 purchase."),
     ("Is there a free consultation?", "Yes. Every program starts with a free consultation."),
@@ -116,7 +116,7 @@ sources = [
 ]
 article("WeightLossCostArticle.dc.html", "Article: cost of concierge weight loss", "Guides · 2026 update",
         "How much does concierge medical weight loss cost in 2026?", 6,
-        "Concierge medical weight loss at Luxury Medical Group costs $179 to $999 per month: GLP-1 programs start at $179 (semaglutide) or $279 (tirzepatide), and memberships with peptide options run $699 to $999. An optional lab panel is a one-time $300. Every program includes a provider evaluation, weekly care coordinator check-ins and cold shipping to your home.",
+        "Concierge medical weight loss at Luxury Medical Group costs $99 to $999 per month: GLP-1 programs start at $99 (semaglutide) or $229 (tirzepatide), and memberships with peptide options run $699 to $999. An optional lab panel is a one-time $300. Every program includes a provider evaluation, weekly care coordinator check-ins and cold shipping to your home.",
         [("short", "The short answer"), ("pricing", "LMG pricing"), ("compare", "How it compares"), ("value", "What you pay for"), ("ask", "Questions to ask"), ("faq", "FAQ")],
         body, faqs, sources, 4200)
 fix("WeightLossCostArticle.dc.html")
@@ -166,7 +166,7 @@ body = "\n\n".join([
         ["Scope", "Mainly GLP-1 prescriptions", "Weight, peptides, hormone support, recovery, longevity"],
         ["Muscle and nutrition", "Varies", "Body-composition and nutrition guidance"],
         ["Delivery", "Varies", "Every order cold-shipped to your home"],
-        ["Pricing", "Varies widely", "$179 to $999 per month, published upfront"],
+        ["Pricing", "Varies widely", "$99 to $999 per month, published upfront"],
     ]),
     note("App features vary by company. Compare specific services, team access and total monthly cost before choosing."),
     H2.format(id="who", t="Who each option suits"),
@@ -179,7 +179,7 @@ faqs = [
 ]
 article("ConciergeVsAppsArticle.dc.html", "Article: concierge care vs GLP-1 apps", "Guides · 2026 update",
         "Concierge weight loss vs GLP-1 telehealth apps: what is the difference?", 5,
-        "GLP-1 telehealth apps focus on fast, low-cost prescriptions. Concierge care adds a dedicated physician-led team, weekly check-ins and a plan that covers nutrition, muscle, recovery and longevity. Luxury Medical Group programs run $179 to $999 per month with pricing published upfront.",
+        "GLP-1 telehealth apps focus on fast, low-cost prescriptions. Concierge care adds a dedicated physician-led team, weekly check-ins and a plan that covers nutrition, muscle, recovery and longevity. Luxury Medical Group programs run $99 to $999 per month with pricing published upfront.",
         [("short", "The short answer"), ("compare", "How they compare"), ("who", "Who each suits"), ("faq", "FAQ")],
         body, faqs, [("Luxury Medical Group memberships and pricing", "https://www.luxurymedicalgroup.com/memberships-pricing/")], 3400)
 fix("ConciergeVsAppsArticle.dc.html")
@@ -318,7 +318,7 @@ GROUPS = [
         ('What happens at the consultation?', 'We discuss your goals, health history and current medications, explain the options that fit, and outline pricing before you commit.'),
     ]),
     ("Pricing and payment", [
-        ("How much do memberships cost?", "Memberships run $499 to $999 per month. GLP-1 programs alone start at $179 per month for semaglutide and $279 for tirzepatide."),
+        ("How much do memberships cost?", "Memberships run $499 to $999 per month. GLP-1 programs alone start at $99 per month for semaglutide and $229 for tirzepatide."),
         ("Are labs included?", "No. A comprehensive lab panel is available as a one-time $300 purchase, not a monthly charge."),
         ("Do you accept insurance?", "No. Luxury Medical Group is cash-pay and does not bill insurance."),
         ("Is there a first responder discount?", "Yes. Eligible police, fire, EMS, dispatch, corrections and veterans receive 20% off memberships."),
