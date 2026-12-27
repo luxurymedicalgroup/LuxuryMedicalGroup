@@ -107,7 +107,7 @@ body = "\n\n".join([
 faqs = [
     ("How much does medical weight loss cost per month?", "At Luxury Medical Group, $99 to $999 per month depending on the program. Brand-name medication alone through 2026 self-pay programs runs about $199 to $449 per month."),
     ("Does insurance cover concierge weight loss?", "Luxury Medical Group is cash-pay and does not bill insurance."),
-    ("Are labs included?", "Labs are not included in memberships. A comprehensive lab panel is available as a one-time $300 purchase."),
+    ("Are labs included?", "Labs are not included in memberships. A comprehensive lab panel is optional, $300 one-time, only if you'd like one."),
     ("Is there a free consultation?", "Yes. Every program starts with a free consultation."),
 ]
 sources = [
@@ -116,7 +116,7 @@ sources = [
 ]
 article("WeightLossCostArticle.dc.html", "Article: cost of concierge weight loss", "Guides · 2026 update",
         "How much does concierge medical weight loss cost in 2026?", 6,
-        "Concierge medical weight loss at Luxury Medical Group costs $99 to $999 per month: GLP-1 programs start at $99 (semaglutide) or $229 (tirzepatide), and memberships with peptide options run $699 to $999. An optional lab panel is a one-time $300. Every program includes a provider evaluation, weekly care coordinator check-ins and cold shipping to your home.",
+        "Concierge medical weight loss at Luxury Medical Group costs $99 to $999 per month: GLP-1 programs start at $99 (semaglutide) or $229 (tirzepatide), and memberships with peptide options run $699 to $999. A lab panel is optional, $300 one-time, only if you'd like one. Every program includes a provider evaluation, weekly care coordinator check-ins and cold shipping to your home.",
         [("short", "The short answer"), ("pricing", "LMG pricing"), ("compare", "How it compares"), ("value", "What you pay for"), ("ask", "Questions to ask"), ("faq", "FAQ")],
         body, faqs, sources, 4200)
 fix("WeightLossCostArticle.dc.html")
@@ -133,7 +133,7 @@ body = "\n\n".join([
         ["Gold", "$799", "3", "Yes"],
         ["Platinum", "$999", "4", "Yes"],
     ]),
-    note("All options require medical evaluation and are considered only where legally available and clinically appropriate. Labs are a one-time $300 add-on."),
+    note("All options require medical evaluation and are considered only where legally available and clinically appropriate. Labs are optional, $300 one-time, only if you'd like one."),
     H2.format(id="drivers", t="What drives the cost of peptide therapy"),
     ul(["<strong>Medical oversight.</strong> An evaluation by your peptide specialist and ongoing check-ins.",
         "<strong>Sourcing and quality.</strong> Prescriptions from licensed pharmacies cost more than unregulated \"research use only\" vials, which carry no guarantee of purity or content.",
@@ -319,7 +319,7 @@ GROUPS = [
     ]),
     ("Pricing and payment", [
         ("How much do memberships cost?", "Memberships run $499 to $999 per month. GLP-1 programs alone start at $99 per month for semaglutide and $229 for tirzepatide."),
-        ("Are labs included?", "No. A comprehensive lab panel is available as a one-time $300 purchase, not a monthly charge."),
+        ("Are labs included?", "No. A comprehensive lab panel is optional, $300 one-time, only if you'd like one. It is not a monthly charge."),
         ("Do you accept insurance?", "No. Luxury Medical Group is cash-pay and does not bill insurance."),
         ("Is there a first responder discount?", "Yes. Eligible police, fire, EMS, dispatch, corrections and veterans receive 20% off memberships."),
         ("Do taxes or shipping apply?", "Taxes and shipping may apply depending on your location and order."),

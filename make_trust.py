@@ -39,7 +39,7 @@ body = "\n\n".join([
         "<strong>Health intake.</strong> Medical history, medications, allergies and, where useful, recent lab results.",
         "<strong>Clinical review.</strong> Our clinical team builds a plan, and prescriptions require provider approval.",
         "<strong>Ongoing monitoring.</strong> Your care team checks in every week, and your plan is adjusted as you progress.",
-        "<strong>Optional labs.</strong> A comprehensive lab panel is available for a one-time $300."]),
+        "<strong>Optional labs.</strong> A comprehensive lab panel is optional, $300 one-time, only if you'd like one."]),
     H2.format(id="glp1", t="GLP-1 medicines: who they are for"),
     P.format(t="FDA-approved GLP-1 weight-management medicines such as Wegovy (semaglutide) and Zepbound (tirzepatide) are approved for adults with a body mass index (BMI) of 30 or higher, or 27 or higher with at least one weight-related condition such as high blood pressure, type 2 diabetes or high cholesterol. They are used alongside a reduced-calorie diet and increased physical activity."),
     table(["GLP-1 medicines are not used if you have", "Why"], [
@@ -65,7 +65,7 @@ faqs = [
     ("Who qualifies for GLP-1 weight loss medicine?", "FDA-approved GLP-1 weight-management medicines are approved for adults with a BMI of 30 or higher, or 27 or higher with at least one weight-related condition. Final eligibility is confirmed after your evaluation and requires provider approval."),
     ("Who should not take semaglutide or tirzepatide?", "People with a personal or family history of medullary thyroid carcinoma or MEN 2, a serious allergy to the medicine, or who are pregnant should not take them. Other conditions, such as a history of pancreatitis, are reviewed carefully before starting."),
     ("What are the most common side effects?", "Nausea, diarrhea, vomiting, constipation and stomach pain, usually strongest when starting or increasing a dose."),
-    ("Do I need labs to start?", "Labs are not required for every plan. A comprehensive lab panel is available for a one-time $300, and your clinical team may recommend it based on your health history."),
+    ("Do I need labs to start?", "Labs are optional. A comprehensive lab panel is $300 one-time, only if you'd like one."),
 ]
 sources = [
     ("FDA label: Wegovy (semaglutide) injection, DailyMed", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee06186f-2aa3-4990-a760-757579d8f77b"),

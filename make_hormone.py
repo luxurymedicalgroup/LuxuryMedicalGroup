@@ -29,7 +29,7 @@ body = "\n\n".join([
     P.format(t="Your peptide specialist recommends options based on your goals, symptoms, health history and any lab results, and considers peptides only where legally available and clinically appropriate."),
     H2.format(id="how", t="How the program works"),
     ul(["<strong>Free consultation.</strong> A private call about your symptoms, goals and health history.",
-        "<strong>Optional lab panel.</strong> A comprehensive panel, available for a one-time $300, shows where your hormone levels stand before you start.",
+        "<strong>Optional lab panel.</strong> A comprehensive panel, optional at $300 one-time and only if you'd like one, shows where your hormone levels stand before you start.",
         "<strong>Your personalized plan.</strong> Our clinical team builds your plan, and your peptide specialist selects your peptide options.",
         "<strong>Cold-shipped to your door.</strong> Orders arrive in temperature-controlled packaging.",
         "<strong>Weekly check-ins.</strong> Your care team checks in every week and adjusts your plan as you progress."]),
@@ -41,7 +41,7 @@ body = "\n\n".join([
 faqs = [
     ("Do you offer testosterone or hormone replacement therapy?", "Our hormone support program uses peptides that signal the body's own hormone release rather than hormone replacement. Your peptide specialist will discuss which options fit your goals."),
     ("Which peptides support hormones?", "Growth hormone releasing peptides such as sermorelin, CJC-1295 with ipamorelin and tesamorelin, reproductive axis peptides such as kisspeptin and gonadorelin, and PT-141 for libido, among others."),
-    ("Do I need labs?", "Labs are optional and available for a one-time $300. Many members choose them to see where their hormone levels stand before starting."),
+    ("Do I need labs?", "Labs are optional, $300 one-time, only if you'd like one. Many members choose them to see where their hormone levels stand before starting."),
     ("Is hormone support for men and women?", "Yes. Plans are personalized to your goals, symptoms and health history."),
 ]
 sources = [
@@ -51,7 +51,7 @@ sources = [
 ]
 article("HormoneService.dc.html", "Hormone support", "Hormone support · Telehealth",
         "Hormone support with peptides", 5,
-        "Luxury Medical Group's hormone support program uses peptides that signal your body's own hormone release, such as growth hormone releasing peptides, kisspeptin and gonadorelin, rather than hormone replacement. It starts with a free consultation and an optional $300 lab panel, and your peptide specialist builds a plan around your goals with weekly check-ins from your care team.",
+        "Luxury Medical Group's hormone support program uses peptides that signal your body's own hormone release, such as growth hormone releasing peptides, kisspeptin and gonadorelin, rather than hormone replacement. It starts with a free consultation and an optional $300 one-time lab panel (only if you'd like one), and your peptide specialist builds a plan around your goals with weekly check-ins from your care team.",
         [("why", "Why hormones change"), ("peptides", "How peptides help"), ("how", "How it works"), ("pair", "Hormones and metabolism"), ("cost", "Memberships"), ("faq", "FAQ")],
         body, faqs, sources, 4800)
 p = os.path.join(OUT, "HormoneService.dc.html")

@@ -91,7 +91,7 @@ PROG = {
  "performance": ("Performance optimization", "Plans for energy, strength, endurance and body composition.", "PerformanceService.dc.html"),
  "recovery": ("Injury recovery", "A structured return to activity, with peptide options where appropriate.", "RecoveryService.dc.html"),
  "responders": ("First responder and veteran wellness", "Care built around shift work and recovery, with 20% off memberships.", "FirstResponders.dc.html"),
- "longevity": ("Longevity and healthy aging", "A long-term plan for metabolic health, with a lab panel available for a one-time $300.", "Memberships.dc.html"),
+ "longevity": ("Longevity and healthy aging", "A long-term plan for metabolic health, with an optional lab panel ($300 one-time, only if you'd like one).", "Memberships.dc.html"),
 }
 
 

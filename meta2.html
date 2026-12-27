@@ -303,7 +303,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px}
   <details><summary>Is the consultation really free?</summary><p>Yes. Your first consultation with a Certified Peptide Specialist is free, by phone or video, and there is no obligation to join.</p></details>
   <details><summary>Will I definitely get a GLP-1 medicine?</summary><p>Not necessarily. Your quiz result is a starting point. A licensed provider reviews your health history and labs, and only prescribes if a GLP-1 program is safe and appropriate for you.</p></details>
   <details><summary>Do I need insurance?</summary><p>No. Memberships are a flat monthly price, cash-pay, with no insurance paperwork and no startup fees.</p></details>
-  <details><summary>Are labs included?</summary><p>Labs are a separate one-time $300 panel that can be added to any plan. Your team will tell you if your provider needs them.</p></details>
+  <details><summary>Are labs included?</summary><p>Labs are optional, $300 one-time, only if you'd like one. A panel can be added to any plan.</p></details>
   <details><summary>Can I cancel?</summary><p>Yes. Memberships renew monthly and you can cancel anytime before your next billing date, with no cancellation fees.</p></details>
   <details><summary>Is my quiz private?</summary><p>Your quiz answers stay in your browser. They are not saved or sent anywhere, and you share your health details only with your care team during your consultation.</p></details>
  </div>
@@ -445,7 +445,7 @@ function result(){
   '<div class="eyebrow">Your match</div><h2 style="margin-top:-8px">'+prog+'</h2>'+
   '<div class="match"><span style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)">Suggested membership</span><span class="plan">'+plan+'</span><span class="price">'+pr+'<small> /month</small></span>'+
   '<ul>'+PLANS[plan].i.concat(ALL).map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>'+
-  '<span style="font-size:13px;color:var(--mut);margin-top:6px">Optional lab panel: $300 one-time. No startup fees, cancel anytime.</span></div>'+
+  '<span style="font-size:13px;color:var(--mut);margin-top:6px">Lab panel: Optional, $300 one-time, only if you&rsquo;d like one. No startup fees, cancel anytime.</span></div>'+
   (notes.length?'<div class="notes">'+notes.map(function(x){return '<p>'+x+'</p>';}).join('')+'</div>':'')+
   '<div class="next"><div><b>1</b><span>Book your free consultation below (takes about a minute).</span></div><div><b>2</b><span>Talk with a Certified Peptide Specialist by phone or video.</span></div><div><b>3</b><span>A licensed provider reviews and confirms your plan.</span></div></div>'+
   '<a class="btn" data-book href="'+BOOK+'">Book my free consultation</a>'+
