@@ -38,7 +38,7 @@
 <nav class="v6-nav" aria-label="Main menu">
 <a class="v6-brand" href="../"><img src="../assets/lmg-mark.png" alt="" width="34" height="34">LUXURY MEDICAL GROUP</a>
 <div class="v6-links" id="v6links"><div class="v6-dd cur"><button class="v6-ddbtn" type="button" aria-expanded="false" aria-haspopup="true">Treatments <span aria-hidden="true">▾</span></button><div class="v6-ddmenu"><a href="../medical-weight-loss/">Weight loss</a><a href="../injury-recovery/">Recovery</a><a href="../performance/">Performance</a><a href="../hormone-support/">Hormone support</a><a href="../eligibility-quiz/" aria-current="page">Find your program</a></div></div><a href="../memberships-pricing/">Memberships</a><a href="../peptide-library/">Peptides</a><a href="../first-responders/">First responders</a><a href="../about/">About</a><a class="v6-more" href="../learn/">Learning center</a><a class="v6-more" href="../locations/">Locations</a><a class="v6-more" href="../faq/">FAQ</a><a href="../partners/">Partner with us</a><a href="https://portal.luxurymedicalgroup.com/#/login">Client Portal Login</a></div>
-<div class="v6-act"><a class="v6-btn v6-gold" href="../booking.html">Free consultation</a><button class="v6-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="v6links">≡</button></div>
+<div class="v6-act"><a class="v6-btn v6-gold" href="../booking.html">Free consultation</a><button class="v6-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="v6links"><span aria-hidden="true">≡</span></button></div>
 </nav>
 </header>
 <main id="main">
@@ -222,5 +222,11 @@ render();})();
 var bar=document.createElement('div');bar.className='mbar';bar.innerHTML='<a class="mbar-q" href="'+q.getAttribute('href')+'">Take the quiz</a><a class="mbar-b" href="'+b.getAttribute('href')+'">Free consultation</a>';document.body.appendChild(bar);})();
 </script>
 <script src="../assets/js/lmg-newyear.js" defer></script>
+<script>
+/* Carry ad/channel tracking (utm_*, gclid, fbclid) to the booking page so every booking is credited to its channel. */
+(function(){var q=new URLSearchParams(location.search),keep=new URLSearchParams();q.forEach(function(v,k){if(/^(utm_\w+|gclid|gbraid|wbraid|fbclid)$/.test(k))keep.set(k,v);});
+if(!keep.has('utm_source'))keep.set('utm_source','eligibility-quiz');var qs=keep.toString();
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="booking.html"]');if(!a||a.href.indexOf('?')>-1)return;a.href=a.href+'?'+qs;},true);})();
+</script>
 </body>
 </html>
